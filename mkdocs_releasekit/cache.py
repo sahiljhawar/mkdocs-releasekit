@@ -72,6 +72,11 @@ class DiskCache:
                     published_at=datetime.date.fromisoformat(item["published_at"]),
                     is_draft=item["is_draft"],
                     is_prerelease=item["is_prerelease"],
+                    # Entries written by older versions lack these keys, which
+                    # makes them a cache miss.
+                    author=item["author"],
+                    author_url=item["author_url"],
+                    assets=[github_releases.Asset(**a) for a in item["assets"]],
                 )
                 for item in data
             ]

@@ -21,6 +21,25 @@ class GitHubRateLimitError(Exception):
 
 
 @dataclasses.dataclass
+class Asset:
+    """A file attached to a release."""
+
+    name: str
+    url: str
+    size: int = 0
+    download_count: int = 0
+
+    @classmethod
+    def from_rest(cls, data: dict) -> Asset:
+        return cls(
+            name=data["name"],
+            url=data["browser_download_url"],
+            size=int(data.get("size") or 0),
+            download_count=int(data.get("download_count") or 0),
+        )
+
+
+@dataclasses.dataclass
 class Release:
     name: str | None
     description: str | None
@@ -29,6 +48,9 @@ class Release:
     published_at: datetime.date
     is_draft: bool
     is_prerelease: bool
+    author: str | None = None
+    author_url: str | None = None
+    assets: list[Asset] = dataclasses.field(default_factory=list)
 
     @classmethod
     def from_rest(cls, data: dict) -> Release:
@@ -37,6 +59,7 @@ class Release:
             raise exceptions.GitHubAPIError(
                 f"GitHub API error release has no publication date:\n{data!r}"
             )
+        author = data.get("author") or {}
         return cls(
             name=data["name"],
             description=data["body"],
@@ -45,6 +68,9 @@ class Release:
             published_at=datetime.date.fromisoformat(published_or_created[:10]),
             is_draft=data["draft"],
             is_prerelease=data["prerelease"],
+            author=author.get("login"),
+            author_url=author.get("html_url"),
+            assets=[Asset.from_rest(a) for a in data.get("assets") or []],
         )
 
 

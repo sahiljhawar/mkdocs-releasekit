@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime
+import json
 import os
 import time
 
@@ -74,4 +75,33 @@ def test_write_failure_is_not_fatal(tmp_path):
     disk = cache.DiskCache(blocker, ttl=600)  # a file where a folder should be
     disk.set_releases("k", [make_release()])
     disk.set_html("k", ["x"])
+    assert disk.get_releases("k") is None
+
+
+def test_assets_and_author_roundtrip(tmp_path):
+    release = make_release()
+    release.author = "octo"
+    release.author_url = "https://github.com/octo"
+    release.assets = [
+        github_releases.Asset("a", "https://x/a", size=3, download_count=4)
+    ]
+    disk = cache.DiskCache(tmp_path, ttl=60)
+    disk.set_releases("k", [release])
+    assert disk.get_releases("k") == [release]
+
+
+def test_old_cache_entries_are_a_miss(tmp_path):
+    disk = cache.DiskCache(tmp_path, ttl=60)
+    path = tmp_path / "releases" / "k.json"
+    path.parent.mkdir(parents=True)
+    old = {
+        "name": None,
+        "description": None,
+        "url": "u",
+        "tag_name": "v1",
+        "published_at": "2000-01-01",
+        "is_draft": False,
+        "is_prerelease": False,
+    }
+    path.write_text(json.dumps([old]))
     assert disk.get_releases("k") is None
