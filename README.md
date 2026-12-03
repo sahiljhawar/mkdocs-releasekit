@@ -2,7 +2,8 @@
 
 [![PyPI](https://img.shields.io/pypi/v/mkdocs-releasekit?logo=pypi&logoColor=white)](https://pypi.org/project/mkdocs-releasekit/)
 [![Python versions](https://img.shields.io/pypi/pyversions/mkdocs-releasekit?logo=pypi&logoColor=white)](https://pypi.org/project/mkdocs-releasekit/)
-[![CI](https://img.shields.io/github/actions/workflow/status/sahiljhawar/mkdocs-releasekit/ci.yml?logo=github&branch=main)](https://github.com/sahiljhawar/mkdocs-releasekit/actions?workflow=CI)
+[![CI](https://img.shields.io/github/actions/workflow/status/sahiljhawar/mkdocs-releasekit/ci.yml?logo=github&branch=main)](https://github.com/sahiljhawar/mkdocs-releasekit/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/github/actions/workflow/status/sahiljhawar/mkdocs-releasekit/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white)](https://sahiljhawar.github.io/mkdocs-releasekit/)
 [![License: MIT](https://img.shields.io/github/license/sahiljhawar/mkdocs-releasekit?logo=open-source-initiative&logoColor=white)](https://github.com/sahiljhawar/mkdocs-releasekit/blob/main/LICENSE)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v1.4%20adopted-ff69b4.svg)](https://github.com/sahiljhawar/mkdocs-releasekit/blob/main/docs/code-of-conduct.md)
 
