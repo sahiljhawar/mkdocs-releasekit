@@ -427,8 +427,7 @@ def extract_breaking(
             if _BREAKING_BULLET_RE.match(text) or any(k.search(text) for k in keywords):
                 found.append(text)
     flush()
-    seen: set[str] = set()
-    return [x for x in found if not (x in seen or seen.add(x))]
+    return list(dict.fromkeys(found))
 
 
 _RULE_RE = re.compile(r"^\s{0,3}([-*_])(?:\s*\1){2,}\s*$")

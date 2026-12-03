@@ -7,7 +7,7 @@ import os
 import pathlib
 import re
 import shlex
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from mkdocs.config import config_options as c
 from mkdocs.config.base import Config
@@ -17,6 +17,9 @@ from mkdocs.structure.files import File
 from mkdocs.structure.toc import get_toc
 
 from . import cache, credentials, exceptions, github_releases, render, urls
+
+if TYPE_CHECKING:
+    from mkdocs.structure.toc import _TocToken
 
 log = logging.getLogger("mkdocs.plugins.releasekit")
 
@@ -423,8 +426,8 @@ class ReleaseKitPlugin(BasePlugin[ReleaseKitConfig]):
             known[link.id] = link
             pending.extend(link.children)
 
-        roots: list[dict[str, Any]] = []
-        stack: list[dict[str, Any]] = []
+        roots: list[_TocToken] = []
+        stack: list[_TocToken] = []
         for m in _HEADING_RE.finditer(html_text):
             level, attrs, inner = int(m.group(1)), m.group(2), m.group(3)
             id_match = _ID_ATTR_RE.search(attrs)
@@ -441,7 +444,12 @@ class ReleaseKitPlugin(BasePlugin[ReleaseKitConfig]):
                 name = known[ident].title
             else:
                 continue
-            node = {"level": level, "id": ident, "name": name, "children": []}
+            node: _TocToken = {
+                "level": level,
+                "id": ident,
+                "name": name,
+                "children": [],
+            }
             while stack and stack[-1]["level"] >= level:
                 stack.pop()
             (stack[-1]["children"] if stack else roots).append(node)
