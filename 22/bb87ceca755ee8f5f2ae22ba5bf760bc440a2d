@@ -1,0 +1,23 @@
+docs/authentication.md
+  s_c054cd05e1a508::t_25ea41f9c9a6ca 99-100
+  s_c054cd05e1a508::t_38761803bb05ba 3-7,9-44,58-63,65-85,89,94-98,102-112
+docs/rendering.md
+  s_c054cd05e1a508::t_c1fe95d6418812 26-29
+  s_c054cd05e1a508::t_768a8c57766846 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "22bb87ceca755ee8f5f2ae22ba5bf760bc440a2d",
+  "prompts": {},
+  "sessions": {
+    "s_c054cd05e1a508": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4be8080b-56b3-4af5-abe3-f46b05e89047",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sahil Jhawar <sahil.jhawar448@gmail.com>"
+    }
+  }
+}
