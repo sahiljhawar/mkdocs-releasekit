@@ -20,6 +20,7 @@ nav:
       - Configuration: configuration.md
       - Authentication: authentication.md
       - Markdown rendering: rendering.md
+      - Read the Docs: readthedocs.md
   - Changelog: changelog.md
   - Contributing:
       - Contributing: contributing.md

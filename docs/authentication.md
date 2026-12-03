@@ -97,7 +97,7 @@ Read the Docs provides no GitHub token, and its builds share IP addresses with
 other projects, so anonymous requests are often already rate limited. Create a
 token as described above, then in your Read the Docs project open
 **Settings > Environment variables** and add `MKDOCS_RELEASEKIT_TOKEN`, with
-**Public** left unticked.
+**Public** left unticked. See [Read the Docs](readthedocs.md) for the full setup.
 
 ### Other CI services
 
