@@ -650,6 +650,7 @@ source = { editable = "." }
 default-groups = ["dev", "docs"]
 dependencies = [
     { name = "httpx" },
+    { name = "jinja2" },
     { name = "mkdocs" },
     { name = "tenacity" },
 ]
@@ -672,6 +673,7 @@ lint = [
 [package.metadata]
 requires-dist = [
     { name = "httpx" },
+    { name = "jinja2" },
     { name = "mkdocs", specifier = ">=1.5" },
     { name = "tenacity" },
 ]
