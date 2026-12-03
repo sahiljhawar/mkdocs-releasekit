@@ -1,28 +1,20 @@
 [build-system]
-requires = ["hatchling", "uv-dynamic-versioning"]
+requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-[tool.hatch.version]
-source = "uv-dynamic-versioning"
-
-[tool.uv-dynamic-versioning]
-pattern = "default-unprefixed"
-
 [project]
-name = "sphinx-github-changelog"
-dynamic = ["version"]
-description = "Build a sphinx changelog from GitHub Releases"
-authors = [{ name = "Joachim Jablon", email = "ewjoachim@gmail.com" }]
-requires-python = ">=3.11.5"
-readme = "README.rst"
+name = "mkdocs-releasekit"
+version = "1.0.0"
+description = "Build a MkDocs changelog from GitHub Releases"
+authors = [{ name = "Sahil Jhawar" }]
+requires-python = ">=3.11"
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-keywords = ["sphinx", "github", "releases", "changelog"]
+keywords = ["mkdocs", "mkdocs-plugin", "github", "releases", "changelog"]
 classifiers = [
+    "Framework :: MkDocs",
     "Topic :: Documentation",
-    "Topic :: Documentation :: Sphinx",
-    "Framework :: Sphinx",
-    "Framework :: Sphinx :: Extension",
     "Typing :: Typed",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -30,38 +22,39 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["docutils", "myst-parser>=5.1.0", "httpx", "Sphinx", "tenacity"]
+dependencies = ["httpx", "mkdocs>=1.5", "tenacity"]
+
+[project.entry-points."mkdocs.plugins"]
+releasekit = "mkdocs_releasekit.plugin:ReleaseKitPlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mkdocs_releasekit"]
 
 [project.urls]
-Homepage = "https://sphinx-github-changelog.readthedocs.io/en/latest/"
-Repository = "https://github.com/ewjoachim/sphinx-github-changelog"
-Documentation = "https://sphinx-github-changelog.readthedocs.io/en/latest/"
+Homepage = "https://github.com/sahiljhawar/mkdocs-releasekit"
+Repository = "https://github.com/sahiljhawar/mkdocs-releasekit"
+Documentation = "https://sahiljhawar.github.io/mkdocs-releasekit/"
 
 [dependency-groups]
 dev = [
-    # # Remove doc8 while they force old docutils.
-    # "doc8",
     "pytest",
     "pytest-cov",
-    "pytest-mock",
     "pytest-httpx",
-    "pytest-recording",
     "pytest-subprocess>=1.6.0",
-    "beautifulsoup4>=4.14.3",
-    "html5lib>=1.1",
 ]
-docs = ["sphinx-rtd-theme"]
-types = ["types-requests", "types-docutils"]
-lint = ["basedpyright", "ruff", "zizmor"]
+docs = ["mkdocs-material"]
+lint = ["ruff", "ty"]
 
 [tool.uv]
 default-groups = ["dev", "docs"]
 exclude-newer = "5 days"
 exclude-newer-package = { certifi = false }
 
-[tool.basedpyright]
-exclude = ["tests", ".venv", "scripts", ".github"]
-typeCheckingMode = "standard"
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.src]
+include = ["mkdocs_releasekit"]
 
 [tool.ruff]
 extend-exclude = [".venv"]
@@ -77,32 +70,24 @@ extend-select = [
 fixable = ["ALL"]
 extend-ignore = [
     "E501", # line too long
-    # It's not exactly false but it's not supported enough by our dependencies,
-    # so ruff is fighting with Pyright on this.
-    "RUF012", # Mutable class attributes should be annotated with `typing.ClassVar`
 ]
 
 [tool.ruff.lint.isort]
 required-imports = ["from __future__ import annotations"]
-
-[tool.doc8]
-max-line-length = 88
-ignore-path = "docs/_build,.venv"
 
 [tool.pytest.ini_options]
 addopts = [
     "-vv",
     "--strict-markers",
     "-rfE",
-    "--cov=sphinx_github_changelog",
+    "--cov=mkdocs_releasekit",
     "--cov-report=term-missing",
     "--cov-report=html",
     "--cov-branch",
 ]
-testpaths = ["tests/unit", "tests/acceptance"]
+testpaths = ["tests"]
 filterwarnings = '''
     error
-    ignore:nodes.Node.traverse\(\) is obsoleted by Node.findall\(\):PendingDeprecationWarning
 '''
 pythonpath = ["."]
 

@@ -1,7 +1,7 @@
 Closes #<ticket number>
 
 ### Checklist:
-<!-- In case of doubt, we're here to help. CONTRIBUTING.rst might help too -->
+<!-- In case of doubt, we're here to help. docs/contributing.md might help too -->
 - [ ] Tests
   - [ ] (not applicable?)
 - [ ] Documentation

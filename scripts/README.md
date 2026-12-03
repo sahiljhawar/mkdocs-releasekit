@@ -5,4 +5,4 @@ for the project.
 
 Because Makefiles have bitten the author once too much.
 
-See [CONTRIBUTING.rst](../CONTRIBUTING.rst) for more details.
+See [the contributing guide](../docs/contributing.md) for more details.

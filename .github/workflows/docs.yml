@@ -1,0 +1,32 @@
+name: Docs
+
+on:
+  push:
+    branches:
+      - main
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+
+env:
+  UV_LOCKED: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Release events would otherwise check out the release tag and deploy old docs.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: astral-sh/setup-uv@v10.0.0
+        with:
+          enable-cache: false
+
+      - run: uv run mkdocs gh-deploy --force --strict
+        env:
+          MKDOCS_RELEASEKIT_TOKEN: ${{ github.token }}

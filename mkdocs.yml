@@ -1,0 +1,40 @@
+site_name: MkDocs ReleaseKit
+site_description: Build a MkDocs changelog from GitHub Releases
+site_url: https://sahiljhawar.github.io/mkdocs-releasekit/
+repo_url: https://github.com/sahiljhawar/mkdocs-releasekit
+repo_name: sahiljhawar/mkdocs-releasekit
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.action.edit
+
+nav:
+  - Home: index.md
+  - Usage:
+      - Getting started: usage.md
+      - Configuration: configuration.md
+      - Authentication: authentication.md
+      - Markdown rendering: rendering.md
+  - Changelog: changelog.md
+  - Contributing:
+      - Contributing: contributing.md
+      - Code of Conduct: code-of-conduct.md
+
+plugins:
+  - search
+  # This documentation uses the plugin itself to render its changelog.
+  - releasekit:
+      github: https://github.com/sahiljhawar/mkdocs-releasekit/releases
+      pypi: https://pypi.org/project/mkdocs-releasekit
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences

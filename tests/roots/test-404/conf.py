@@ -1,5 +1,0 @@
-from __future__ import annotations
-
-extensions = ["sphinx_github_changelog"]
-
-buildername = "html"
