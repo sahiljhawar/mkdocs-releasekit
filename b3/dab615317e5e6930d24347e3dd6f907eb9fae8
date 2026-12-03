@@ -1,0 +1,25 @@
+mkdocs_releasekit/cache.py
+  s_64b937dbd5f1a2::t_0484b626486556 75-79
+mkdocs_releasekit/github_releases.py
+  s_64b937dbd5f1a2::t_0484b626486556 24-41,51-53,62,71-73
+  s_64b937dbd5f1a2::t_de1afd53ca5a84 23
+tests/test_cache.py
+  s_64b937dbd5f1a2::t_186b272ba31617 4,82-87,98-104
+  s_64b937dbd5f1a2::t_acb57599693b9e 79-81,88-97,105-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b3dab615317e5e6930d24347e3dd6f907eb9fae8",
+  "prompts": {},
+  "sessions": {
+    "s_64b937dbd5f1a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "33f10c1d-c84c-4f60-bfce-246c442fe160",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Sahil Jhawar <sahil.jhawar448@gmail.com>"
+    }
+  }
+}
