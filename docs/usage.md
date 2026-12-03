@@ -48,6 +48,11 @@ several repositories:
 | `pypi`          | URL to the PyPI project, which adds a PyPI link to each release.                                    |
 | `changelog-url` | URL to the built changelog, shown only if the GitHub API cannot be reached and no token is found.  |
 | `heading-level` | Level of each release heading (1 to 5). Headings in release notes are demoted below it.             |
+| `limit`         | Show at most this many releases. See [Selecting releases](selecting.md).                            |
+| `since`         | Oldest release to show, as a tag or a date.                                                         |
+| `until`         | Newest release to show, as a tag or a date.                                                         |
+| `include-tags`  | Regular expression. Only releases whose tag matches are shown.                                      |
+| `exclude-tags`  | Regular expression. Releases whose tag matches are left out.                                        |
 
 Each argument is a specific URL rather than a bare name on purpose. People who
 browse the unbuilt Markdown, for instance on GitHub, still see links to the pages

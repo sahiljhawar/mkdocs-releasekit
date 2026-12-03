@@ -14,6 +14,22 @@ plugins:
       cache: true
       cache_dir: .cache/releasekit
       cache_ttl: 600
+      # Layout features, all off by default. See "Changelog layout".
+      badges: false
+      show_author: false
+      show_compare: false
+      show_assets: false
+      breaking_summary: false
+      group_by: none
+      collapse_notes: false
+      toc_depth: 0
+      # Which releases to show, see "Selecting releases".
+      limit: 10
+      since: v1.0.0
+      until: v2.0.0
+      include_tags: [^v]
+      exclude_tags: [rc\d+$]
+      breaking_keywords: ['\bremoved\b']
 ```
 
 | Option                | Default  | Description                                                                                                                     |
@@ -28,6 +44,22 @@ plugins:
 | `cache`               | `true`   | Keep GitHub results on disk between builds. See [Caching](#caching).                                                            |
 | `cache_dir`           | `.cache/releasekit` | Where the cache lives, relative to `mkdocs.yml`.                                                                     |
 | `cache_ttl`           | `600`    | How many seconds the list of releases is reused. `0` always fetches it again.                                                   |
+| `badges`              | `false`  | Label releases as latest, pre-release or breaking. See [Changelog layout](layout.md).                                           |
+| `show_author`         | `false`  | Show who published each release.                                                                                                |
+| `show_compare`        | `false`  | Link each release to a diff with the previous one.                                                                              |
+| `show_assets`         | `false`  | List the files attached to each release.                                                                                        |
+| `breaking_summary`    | `false`  | Show the breaking changes of the current release at the top.                                                                    |
+| `group_by`            | `none`   | `none`, `major` or `minor`: group releases by version series.                                                                   |
+| `collapse_older`      | unset    | With grouping, number of newest groups left open. The rest are folded.                                                          |
+| `collapse_notes`      | `false`  | Fold the notes of every release except the latest.                                                                              |
+| `toc_depth`           | `0`      | Deepest heading level of release notes listed in the page's table of contents.                                                  |
+| `limit`               | unset    | Show at most this many releases. See [Selecting releases](selecting.md).                                                         |
+| `since`               | unset    | Oldest release to show, as a tag or a date (`YYYY-MM-DD`).                                                                       |
+| `until`               | unset    | Newest release to show, as a tag or a date.                                                                                      |
+| `include_tags`        | none     | Regular expressions. Only releases whose tag matches one are shown.                                                              |
+| `exclude_tags`        | none     | Regular expressions. Releases whose tag matches one are left out.                                                                |
+| `breaking_keywords`   | none     | Regular expressions that mark a heading or list item as a breaking change. See [Changelog layout](layout.md#your-own-keywords).  |
+| `template`            | none     | Jinja2 file used to lay out each release. See [Changelog layout](layout.md#custom-release-template).                             |
 
 ## Caching
 

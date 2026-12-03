@@ -20,6 +20,8 @@ nav:
       - Configuration: configuration.md
       - Authentication: authentication.md
       - Markdown rendering: rendering.md
+      - Selecting releases: selecting.md
+      - Changelog layout: layout.md
       - Read the Docs: readthedocs.md
   - Changelog: changelog.md
   - Contributing:
@@ -32,6 +34,16 @@ plugins:
   - releasekit:
       github: https://github.com/sahiljhawar/mkdocs-releasekit/releases
       pypi: https://pypi.org/project/mkdocs-releasekit
+      # The layout features, shown on this documentation's own changelog.
+      badges: true
+      show_author: true
+      show_compare: true
+      show_assets: true
+      breaking_summary: true
+      group_by: minor
+      collapse_older: 1
+      collapse_notes: true
+      toc_depth: 3
 
 markdown_extensions:
   - admonition

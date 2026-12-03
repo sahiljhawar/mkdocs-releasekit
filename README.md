@@ -61,6 +61,12 @@ with links to GitHub (and PyPI) and the release notes.
 - Automatic retries when GitHub rate limits requests, and a disk cache so
   `mkdocs serve` reloads do not call GitHub every time.
 - Optional exclusion of pre-releases. Draft releases are always skipped.
+- Show only some releases: a limit, a range by tag or date, and tag patterns to
+  include or exclude, also per marker.
+- Optional layout features: latest, pre-release and breaking change badges,
+  authors, compare links, release assets, a breaking changes summary, releases
+  grouped by version with collapsible older groups, release notes in the table
+  of contents, and custom Jinja2 release templates.
 
 ## Documentation
 

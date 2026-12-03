@@ -9,7 +9,8 @@ All the release notes of a changelog are rendered together in a single call to
 GitHub's `POST /markdown` endpoint, with the repository passed as context. The
 result is exactly what you see on GitHub:
 
-- alerts such as `> [!TIP]` and `> [!WARNING]`,
+- alerts such as `> [!TIP]` and `> [!WARNING]` (the plugin adds a small
+  stylesheet so they look like they do on GitHub),
 - `@mentions`, `#123` issue and pull request references, and commit SHAs,
 - task lists, tables, strikethrough and emoji,
 - syntax highlighted code blocks,
@@ -49,4 +50,6 @@ markdown_extensions:
       repo: your-project
 ```
 
-GitHub alerts (`> [!TIP]`) are rendered as plain blockquotes in this mode.
+GitHub alerts (`> [!TIP]`) are converted to admonitions (`note`, `tip`, `info`,
+`warning` and `danger` for `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`),
+and the `admonition` extension is switched on for you.
