@@ -1,0 +1,43 @@
+docs/rendering.md
+  s_64b937dbd5f1a2::t_04f4a094917783 12-13,53-55
+docs/layout.md
+  s_64b937dbd5f1a2::t_8862adc3dcf459 51
+  s_64b937dbd5f1a2::t_5d4354db3fb587 52-59
+  s_64b937dbd5f1a2::t_958fe2cdb60a9d 1-50,60-67,95-119,122-123,142-208
+  s_64b937dbd5f1a2::t_29a9d59d7b90bf 120-121,124-141
+  s_64b937dbd5f1a2::t_86cbd029e96e41 91-92
+  s_64b937dbd5f1a2::t_d811f941e45cd8 93-94
+  s_64b937dbd5f1a2::t_2f606b5bb9280c 68-90
+mkdocs.yml
+  s_64b937dbd5f1a2::t_fe85e60ec1d294 23
+  s_64b937dbd5f1a2::t_46c47ab8ea279d 37-46
+  s_64b937dbd5f1a2::t_958fe2cdb60a9d 24
+docs/selecting.md
+  s_64b937dbd5f1a2::t_2f606b5bb9280c 1-98
+docs/usage.md
+  s_64b937dbd5f1a2::t_fe85e60ec1d294 51-55
+docs/configuration.md
+  s_64b937dbd5f1a2::t_2f606b5bb9280c 26-32,56-61
+  s_64b937dbd5f1a2::t_eef1d1a06b3541 51
+  s_64b937dbd5f1a2::t_29a9d59d7b90bf 24,54
+  s_64b937dbd5f1a2::t_958fe2cdb60a9d 17-23,25,47-50,52-53,55,62
+README.md
+  s_64b937dbd5f1a2::t_958fe2cdb60a9d 66-69
+  s_64b937dbd5f1a2::t_fe85e60ec1d294 64-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8808ff6329627889031ba3092663742240228da6",
+  "prompts": {},
+  "sessions": {
+    "s_64b937dbd5f1a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "33f10c1d-c84c-4f60-bfce-246c442fe160",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Sahil Jhawar <sahil.jhawar448@gmail.com>"
+    }
+  }
+}
