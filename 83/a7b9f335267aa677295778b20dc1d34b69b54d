@@ -1,0 +1,25 @@
+README.md
+  s_c054cd05e1a508::t_e94d77b035a4aa 20-24
+  s_c054cd05e1a508::t_6c5145d38b8fdb 19
+docs/index.md
+  s_c054cd05e1a508::t_e94d77b035a4aa 15-19
+  s_c054cd05e1a508::t_6e42700db80dda 14
+docs/usage.md
+  s_c054cd05e1a508::t_e94d77b035a4aa 6,9,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "83a7b9f335267aa677295778b20dc1d34b69b54d",
+  "prompts": {},
+  "sessions": {
+    "s_c054cd05e1a508": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4be8080b-56b3-4af5-abe3-f46b05e89047",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sahil Jhawar <sahil.jhawar448@gmail.com>"
+    }
+  }
+}
