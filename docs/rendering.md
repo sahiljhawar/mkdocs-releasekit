@@ -22,10 +22,11 @@ If the call fails (offline, rate limited), the plugin logs a warning and falls
 back to `local` rendering instead of failing the build.
 
 !!! note "Rate limits"
-    GitHub limits the `/markdown` endpoint to 60 requests per hour without a token
-    and 5000 with one. Rendered notes are kept in the
-    [disk cache](configuration.md#caching) and reused until the release notes
-    change, so rebuilds and `mkdocs serve` reloads do not call it again.
+    Rendering counts towards GitHub's API limits: 60 requests per hour without a
+    token, 5,000 with one (see [Rate limits](authentication.md#rate-limits)).
+    Rendered notes are kept in the [disk cache](configuration.md#caching) and
+    reused until the release notes change, so rebuilds and `mkdocs serve`
+    reloads do not call it again.
 
 ## `local`
 
