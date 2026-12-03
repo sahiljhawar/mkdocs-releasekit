@@ -1,0 +1,19 @@
+mkdocs_releasekit/releasekit.css
+  s_64b937dbd5f1a2::t_2258c403d9b5a2 90-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "83bce3e7a526ebc0b504d41e3e13bc7ca3567f41",
+  "prompts": {},
+  "sessions": {
+    "s_64b937dbd5f1a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "33f10c1d-c84c-4f60-bfce-246c442fe160",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Sahil Jhawar <sahil.jhawar448@gmail.com>"
+    }
+  }
+}
