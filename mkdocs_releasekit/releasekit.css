@@ -1,0 +1,207 @@
+/* Styles for the optional layout features of mkdocs-releasekit.
+   Colours fall back to sensible values outside of Material for MkDocs. */
+
+.releasekit-badge {
+  --rk-bg: #e8eaf6;
+  --rk-fg: #283593;
+  --rk-line: #c5cae9;
+  display: inline-block;
+  margin-right: 0.3em;
+  padding: 0.05em 0.7em;
+  border: 1px solid var(--rk-line);
+  border-radius: 2em;
+  background: var(--rk-bg);
+  color: var(--rk-fg);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.releasekit-badge-latest {
+  --rk-bg: #e3f6e8;
+  --rk-fg: #1b6b34;
+  --rk-line: #a8dcb8;
+}
+
+.releasekit-badge-prerelease {
+  --rk-bg: #fff4d6;
+  --rk-fg: #8a5a00;
+  --rk-line: #f0d48a;
+}
+
+.releasekit-badge-breaking {
+  --rk-bg: #fde8e8;
+  --rk-fg: #a12622;
+  --rk-line: #f1b5b2;
+}
+
+[data-md-color-scheme="slate"] .releasekit-badge-latest {
+  --rk-bg: #12301d;
+  --rk-fg: #7fdc9c;
+  --rk-line: #25613b;
+}
+
+[data-md-color-scheme="slate"] .releasekit-badge-prerelease {
+  --rk-bg: #33280c;
+  --rk-fg: #f0c866;
+  --rk-line: #6b5518;
+}
+
+[data-md-color-scheme="slate"] .releasekit-badge-breaking {
+  --rk-bg: #381413;
+  --rk-fg: #ff9b95;
+  --rk-line: #7a2a27;
+}
+
+/* Collapsible groups of releases, and collapsible release notes. */
+details.releasekit-group,
+.md-typeset details.releasekit-group {
+  margin: 0 0 1.5em;
+  padding: 0;
+  border: 0;
+  border-left: 0.2rem solid var(--md-default-fg-color--lightest, #ddd);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+details.releasekit-group:not([open]) {
+  border-left-style: dashed;
+}
+
+details.releasekit-group > :not(summary) {
+  margin-left: 0.9em;
+}
+
+details.releasekit-notes,
+.md-typeset details.releasekit-notes {
+  margin: 0.8em 0 1.4em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+details.releasekit-group > summary,
+.md-typeset details.releasekit-group > summary,
+details.releasekit-notes > summary,
+.md-typeset details.releasekit-notes > summary {
+  display: list-item;
+  margin: 0 0 0.6em 1.4em;
+  padding: 0.2em 0;
+  background: none;
+  border: 0;
+  color: var(--md-default-fg-color--light, #666);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Material: the chevron below replaces the native marker. */
+.md-typeset details.releasekit-group > summary,
+.md-typeset details.releasekit-notes > summary {
+  margin-left: 0.9em;
+  padding-left: 1.4em;
+  list-style: none;
+}
+
+.md-typeset details.releasekit-notes > summary {
+  margin-left: 0;
+}
+
+/* Material draws its own icons on summaries; replace them with a chevron. */
+.md-typeset details.releasekit-group > summary::-webkit-details-marker,
+.md-typeset details.releasekit-notes > summary::-webkit-details-marker {
+  display: none;
+}
+
+.md-typeset details.releasekit-group > summary::before,
+.md-typeset details.releasekit-notes > summary::before {
+  content: "\25B8";
+  position: absolute;
+  top: 0.2em;
+  left: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  color: inherit;
+  font-size: 1.1em;
+  line-height: 1.4;
+}
+
+.md-typeset details.releasekit-group[open] > summary::before,
+.md-typeset details.releasekit-notes[open] > summary::before {
+  content: "\25BE";
+}
+
+.md-typeset details.releasekit-group > summary::after,
+.md-typeset details.releasekit-notes > summary::after {
+  display: none;
+}
+
+/* GitHub alerts (> [!NOTE], > [!TIP], ...) as rendered by GitHub. */
+.markdown-alert {
+  --rk-alert: #0969da;
+  margin: 1em 0;
+  padding: 0.4em 1em;
+  border-left: 0.25em solid var(--rk-alert);
+}
+
+.markdown-alert > :last-child {
+  margin-bottom: 0.4em;
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.2em;
+  color: var(--rk-alert);
+  font-weight: 700;
+}
+
+.markdown-alert .markdown-alert-title svg {
+  fill: currentcolor;
+}
+
+.markdown-alert-tip {
+  --rk-alert: #1a7f37;
+}
+
+.markdown-alert-important {
+  --rk-alert: #8250df;
+}
+
+.markdown-alert-warning {
+  --rk-alert: #9a6700;
+}
+
+.markdown-alert-caution {
+  --rk-alert: #cf222e;
+}
+
+[data-md-color-scheme="slate"] .markdown-alert {
+  --rk-alert: #4493f8;
+}
+
+[data-md-color-scheme="slate"] .markdown-alert-tip {
+  --rk-alert: #3fb950;
+}
+
+[data-md-color-scheme="slate"] .markdown-alert-important {
+  --rk-alert: #ab7df8;
+}
+
+[data-md-color-scheme="slate"] .markdown-alert-warning {
+  --rk-alert: #d29922;
+}
+
+[data-md-color-scheme="slate"] .markdown-alert-caution {
+  --rk-alert: #f85149;
+}
