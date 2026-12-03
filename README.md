@@ -17,6 +17,12 @@ It is not related to the
 ## Installation
 
 ```console
+uv add --group docs mkdocs-releasekit
+```
+
+or with pip:
+
+```console
 pip install mkdocs-releasekit
 ```
 

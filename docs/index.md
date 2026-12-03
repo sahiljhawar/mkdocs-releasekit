@@ -12,6 +12,12 @@ This is a fork of the original
 Install the plugin:
 
 ```console
+uv add --group docs mkdocs-releasekit
+```
+
+or with pip:
+
+```console
 pip install mkdocs-releasekit
 ```
 

@@ -3,13 +3,13 @@
 ## Installation
 
 ```console
-pip install mkdocs-releasekit
+uv add --group docs mkdocs-releasekit
 ```
 
-or with uv:
+or with pip:
 
 ```console
-uv add --group docs mkdocs-releasekit
+pip install mkdocs-releasekit
 ```
 
 ## Enable the plugin
