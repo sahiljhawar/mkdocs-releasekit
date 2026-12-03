@@ -1,0 +1,16 @@
+mkdocs_releasekit/__init__.py
+  h_f1e7cc567ec383 5
+pyproject.toml
+  h_f1e7cc567ec383 109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f5c69f9e8796d192e34a20def675f4c8924e3451",
+  "prompts": {},
+  "humans": {
+    "h_f1e7cc567ec383": {
+      "author": "Sahil Jhawar <sahil.jhawar448@gmail.com>"
+    }
+  }
+}
