@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mkdocs-releasekit"
-version = "1.0.0"
+dynamic = ["version"]
 description = "Build a MkDocs changelog from GitHub Releases"
 authors = [{ name = "Sahil Jhawar" }]
 requires-python = ">=3.11"
@@ -26,6 +26,9 @@ dependencies = ["httpx", "mkdocs>=1.5", "tenacity"]
 
 [project.entry-points."mkdocs.plugins"]
 releasekit = "mkdocs_releasekit.plugin:ReleaseKitPlugin"
+
+[tool.hatch.version]
+path = "mkdocs_releasekit/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["mkdocs_releasekit"]
@@ -101,3 +104,15 @@ exclude_lines = [
     "if TYPE_CHECKING:",
     "[ ]+\\.\\.\\.$",
 ]
+
+[tool.bumpver]
+current_version = "1.0.0"
+version_pattern = "MAJOR.MINOR.PATCH[PYTAGNUM]"
+commit_message = "bump version {old_version} -> {new_version}"
+commit = true
+tag = true
+push = true
+
+[tool.bumpver.file_patterns]
+"pyproject.toml" = ['version = "{version}"']
+"mkdocs_releasekit/__init__.py" = ['__version__ = "{version}"']

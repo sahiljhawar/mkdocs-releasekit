@@ -646,7 +646,6 @@ wheels = [
 
 [[package]]
 name = "mkdocs-releasekit"
-version = "1.0.0"
 source = { editable = "." }
 default-groups = ["dev", "docs"]
 dependencies = [
