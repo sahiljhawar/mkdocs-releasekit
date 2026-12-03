@@ -87,6 +87,12 @@ details.releasekit-notes,
   box-shadow: none;
 }
 
+/* Inside a group, line the notes up with the heading and the date line. */
+details.releasekit-group > details.releasekit-notes,
+.md-typeset details.releasekit-group > details.releasekit-notes {
+  margin-left: 0.9em;
+}
+
 details.releasekit-group > summary,
 .md-typeset details.releasekit-group > summary,
 details.releasekit-notes > summary,
